@@ -1,0 +1,37 @@
+#+TITLE: Roadmap
+#+AUTHOR: Paul H. McClelland
+#+OPTIONS: toc:nil num:nil
+
+Planned and proposed work on ~cibus~, roughly in order of priority.  Items move to [[file:CHANGELOG.org][CHANGELOG.org]] as they are released.
+
+* v0.3.0
+
+** Reports
+
+- A report over a range of days: the mean daily intake of each nutrient shown, the number of days each goal was met, and the days logged, for a week, a month, or a range read from the calendar
+- Body weight over time, with a moving average, beside the mean energy intake of the same period
+- Export of a day or a range as an Org table or as CSV
+
+** Logging
+
+- Saved meals: a set of foods and quantities, such as a usual breakfast, logged together with one command and distinct from a recipe, which is a single food
+- Meals that follow ~cibus-meals~: the meal choices of the intake table are written from it when the database is created, so that a diary may keep, for example, a second breakfast
+- Asynchronous lookups and searches, so that Emacs does not wait on Open Food Facts or FoodData Central, and a slow source can be abandoned while the other's results are used
+- A queue of barcodes not found, kept to be entered from their labels later rather than at the moment of scanning
+- Units of count named by the user, as =bar= or =cookie=, beside =each=, =piece=, and =slice=, read from an option and written into the choices of the serving unit
+
+** Goals
+
+- Reference values as starting points: the Daily Values of a United States label and the Reference Intakes of the European Union, offered by ~cibus-set-goal~
+- Goals per meal, such as a minimum of protein at breakfast
+
+* Later
+
+- Import from other trackers' exports (Cronometer, MyFitnessPal, and the like), mapping their nutrients onto ~cibus-nutrients~
+- Contribution of a product entered from its label to Open Food Facts, with the user's consent, so that the next person to scan it finds it
+- Recipes scaled to a different yield, and nutrient retention factors for cooked ingredients
+
+* Release
+
+- Submission to MELPA and NonGNU ELPA once Tabularium is available there; both archives require every dependency to be installable from an archive they trust
+- Continuous integration of the tests, ~checkdoc~, ~package-lint~, and byte-compilation on Emacs 29, 30, and the development branch

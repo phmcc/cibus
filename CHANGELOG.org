@@ -1,0 +1,54 @@
+#+TITLE: Changelog
+#+AUTHOR: Paul H. McClelland
+#+OPTIONS: toc:nil num:nil
+
+All notable changes to ~cibus~ are documented in this file.
+
+* v0.2.0 (2026-12-03)
+
+** Added
+
+- Recipes, which take the place of batches: ~cibus-recipe~ records a food made of others, from its ingredients; one weighed whole runs out as it is logged, and one never weighed weighs what its ingredients do
+- Body weight: ~cibus-daily-weigh~ logs the day's weight, shown in the daily buffer beside the change since the last, in pounds or kilograms as ~cibus-weight-unit~ says
+- Meals: the daily buffer lists its entries under a line for each meal, with the meal's energy and its share of the energy goal, and acts on a meal's entries from its line
+- Servings in units of their own, as =2 tbsp=, or counted, as =2 slices=, with an optional weight; amounts may be typed in any of these units
+- Marking: entries and ingredients are marked as Tabularium marks rows, and the commands that act on the entry at point act on all that are marked
+- ~cibus-daily-remove~, ~cibus-daily-expunge~, and ~cibus-daily-open~, with their counterparts in a recipe's buffer; ~cibus-daily-previous-week~ and ~cibus-daily-next-week~
+- A food may be started from a template, from the database or Open Food Facts, and a barcode shared with other foods offers to fill the form from them
+- The status of Open Food Facts and FoodData Central is shown as they are asked
+- A manual, =doc/manual.org=, read in Info as =(cibus)=, and a =Makefile=
+
+** Changed
+
+- The package is split into modules in =lisp/=, as Tabularium is
+- ~cibus-summary~ is ~cibus-daily~, ~cibus-add~ is ~cibus-log-food~, and batches are recipes, with every command and table named for them renamed
+- A food's serving is a quantity and a unit rather than text, its grams worked out from them
+- The date of an entry is the column =logged=, formerly =eaten_on=, and is indexed
+- The tables are named =cibus_foods=, =cibus_intake=, and so on, and the database is =~/cibus/cibus.db= by default
+- The daily buffer's keys are rearranged, its nutrients drawn within its box, and its day keys are =[=, =]=, and ='=
+- Food logged is asked its meal, and how much, wherever it is logged from
+- Messages are short and say what was done or what is wrong
+
+** Removed
+
+- ~cibus-fill-new-foods~ and ~cibus-food-form-fill~
+- The bringing up to date of a database of an earlier Cibus
+
+** Fixed
+
+- Completion of foods by name took time in proportion to the square of their number: with 20,000 foods, 38 s, now 0.3 s
+- The daily buffer was slow to draw with a large intake; it now reads only what it draws, by an index
+- Point no longer stays at the start of the daily buffer, or of a recipe's, when it is drawn again
+
+* v0.1.0 (2026-11-08)
+
+** Added
+
+- A food diary in a Tabularium database, whose schema ~cibus-database-create~ writes
+- ~cibus-summary~ shows a day: its entries by meal, and the totals of the nutrients shown against the goals in force
+- ~cibus-scan~ logs food by barcode, looking up products new to the diary in Open Food Facts; ~cibus-add~ logs a food by name; ~cibus-search~ finds one in Open Food Facts and FoodData Central
+- ~cibus-new-food~ enters a food from its label, in a form laid out as a label of the United States or of the European Union
+- ~cibus-batch~ records a dish cooked in a batch, logged as a food per 100 g cooked
+- ~cibus-set-goal~ sets a target, a minimum, or a maximum for a nutrient
+- ~cibus-undo~ and ~cibus-redo~ undo and redo changes to the intake
+- An ERT suite, =test/cibus-ert.el=

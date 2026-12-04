@@ -1,0 +1,59 @@
+#+TITLE: Cibus
+#+AUTHOR: Paul H. McClelland
+#+OPTIONS: toc:nil num:nil
+
+Cibus is a food diary for GNU Emacs, built on [[https://codefloe.com/phmcc/tabularium][Tabularium]].  It keeps foods, the intake, recipes, goals, and body weight in one SQLite database, and presents each day in a buffer that sets the nutrients of the day against its goals.  Foods are found by barcode or by name in Open Food Facts and in FoodData Central of the United States Department of Agriculture, or entered from their nutrition labels; a food made of other foods is recorded as a recipe.  The name is the Latin word for food.
+
+* Features
+
+- *A day against its goals*: The totals of the nutrients of interest against the goals in force, each with a bar, and the entries of the day under a line for each meal that gives its energy and its share of the energy goal
+- *Logging by barcode and by name*: A barcode scanned into the daily buffer logs its food, a new product being looked up in Open Food Facts; a food chosen by name with completion is offered in the quantity last logged, the foods eaten most recently first
+- *Quantities as they are written*: =150 g=, =6 oz=, =1.5 s= for servings, =250 mL=, =2 tbsp=, =1/2 cup=, =2 slices=, or =2x= for twice the usual quantity, a volume being weighed at the density of the food
+- *Labels of the United States and the European Union*: A food entered in a form laid out as its label, per serving, per 100 g, or per 100 mL, with its serving in grams, in a household measure, or counted, as a slice
+- *Recipes*: A food made of other foods, weighed whole when cooked in quantity, its nutrients given per 100 g of the dish as eaten, and what remains of it shown as it is used up
+- *Goals and body weight*: A target, a minimum, or a maximum for any nutrient, in force from a day until superseded, and body weight logged day by day
+- *Tabularium underneath*: Every table an ordinary Tabularium table, with its views, forms, filters, undo, and export, and the schema an ordinary schema file
+
+* Installation
+
+Cibus requires GNU Emacs 29.1 or later, built with SQLite support, and [[https://codefloe.com/phmcc/tabularium][Tabularium]] 0.8.0 or later.  While not yet available on MELPA or NonGNU ELPA, it may be installed directly from its repository with ~elpaca~:
+
+#+BEGIN_SRC emacs-lisp
+(use-package cibus
+  :ensure (:repo "https://codefloe.com/phmcc/cibus"
+           :main "lisp/cibus.el"
+           :files ("lisp/*.el" "doc/cibus.texi"))
+  :after tabularium
+  :demand t
+  :custom (cibus-database "~/cibus/cibus.db")
+  :config (cibus-mode 1))
+#+END_SRC
+
+The property ~:main~ lets ~elpaca~ read the dependency on Tabularium, so that Tabularium is on ~load-path~ when Cibus is compiled.  Installation with ~package-vc~ and ~straight~, and from a local clone, is described in the manual.  The global minor mode ~cibus-mode~ lays out the form of a food as its label and lets a barcode entered in a form name or fill in a food.
+
+* Quick Start
+
+The command ~cibus-database-create~ creates the database, once, after ~cibus-label-standard~ and ~cibus-nutrients~ have been set as desired.  The command ~cibus-daily~ then displays today, and is conveniently bound to a key:
+
+#+BEGIN_SRC emacs-lisp
+(keymap-global-set "C-c n" #'cibus-daily)
+#+END_SRC
+
+In the daily buffer, =G= sets a goal, =L= logs a food by name, =S= or a scanned barcode logs foods by barcode, =/= searches online, =N= enters a food from its label, and =R= opens a recipe.  The keys of the buffer are listed at its foot.
+
+* Documentation
+
+The manual describes every facility of the package, with examples.
+
+- In Emacs, the manual is available as the Info node =(cibus)=, opened by ~cibus-manual~ or from the Info directory with =C-h i=.
+- The source is located at [[file:doc/manual.org][doc/manual.org]], from which =make docs= builds the manual in Info and in HTML.
+
+The history of changes is recorded in [[file:CHANGELOG.org][CHANGELOG.org]], and planned work in [[file:ROADMAP.org][ROADMAP.org]].
+
+* Development
+
+All package Emacs Lisp files reside in =lisp/=, and the tests in =test/=.  The Makefile runs the tests (=make test=), compiles the package (=make compile=), and builds the manual (=make docs=); the variable =TABULARIUM= names the =lisp/= directory of Tabularium, as in =make test TABULARIUM=~/src/tabularium/lisp=.  The package is expected to compile without warnings and to pass ~checkdoc~ and ~package-lint~.  Contributions are welcome; major changes are best discussed in an issue first.
+
+* License
+
+GPL-3.0-or-later.
